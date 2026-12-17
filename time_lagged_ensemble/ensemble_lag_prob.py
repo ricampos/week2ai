@@ -8,6 +8,7 @@ VERSION AND LAST UPDATE:
  v1.0  09/16/2025
  v2.0  01/15/2026
  v2.1  10/21/2026
+ v2.2  17/12/2027
 
 PURPOSE:
  Experiments with ensemble lag, including validation and comparisons.
@@ -24,6 +25,7 @@ AUTHOR and DATE:
  09/16/2025: Ricardo M. Campos, first version based on fuzzy_verification_GEFS.py.
  01/15/2026: Ricardo M. Campos, complete validation statistics (probabilistic in this code).
  10/21/2026: Ricardo M. Campos, improve memory load and efficiency.
+ 17/12/2027: Ricardo M. Campos, new plots with uper x-axis with time lag in hours.
 
 PERSON OF CONTACT:
  Ricardo M Campos: ricardo.campos@noaa.gov
@@ -293,6 +295,7 @@ if __name__ == "__main__":
         ax.plot(ind_elag, roc_auc[:,i], 'k.') 
         # ax.set_xlim(-0.01, 1.01); ax.set_ylim(-0.01, 1.01) 
         ax.set_xlabel('Ensemble Size')
+        add_lag_axis(ax)
         ax.set_ylabel('ROC AUC')
         plt.grid(c='grey', ls='--', alpha=0.3, zorder=1)
         plt.savefig("ROC_AUC_"+repr(qlev[i])+".png", dpi=200, facecolor='w', edgecolor='w', orientation='portrait',
